@@ -39,6 +39,22 @@ def get_single_rect_oscillation(
     return y
 
 
+def get_harmonic_segment(
+    a: float,
+    f: float,
+    phi: float,
+    duration: float,
+    wave: Callable[[np.ndarray], np.ndarray] = np.sin
+) -> Callable[[np.ndarray], np.ndarray]:
+    """отрезок гармонического колебания: a * wave(2 * pi * f * t + phi) на [0, duration), иначе 0"""
+    harmonic = get_harmonic_oscillation(a, f, phi, wave)
+
+    def y(t: np.ndarray) -> np.ndarray:
+        return np.where((t >= 0) & (t < duration), harmonic(t), 0.0)
+
+    return y
+
+
 def get_period(f: float) -> float:
     """T = 1/f"""
     return 1 / f
