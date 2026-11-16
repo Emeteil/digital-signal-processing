@@ -28,3 +28,17 @@ def build_digital_signal_samples(
     func_val = [x for x in digital_signal for _ in range(samples_per_bit)]
     t = [start + i / fs for i in range(len(func_val))]
     return t, func_val
+
+
+def restore_signal(
+    t: np.ndarray,
+    sample_t: np.ndarray,
+    samples: np.ndarray,
+    ts: float
+) -> np.ndarray:
+    """восстановление по конечному ряду Котельникова"""
+    restored = np.zeros_like(t, dtype=float)
+    for tn, sn in zip(sample_t, samples):
+        restored += sn * np.sinc((t - tn) / ts)
+
+    return restored
