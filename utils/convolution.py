@@ -4,6 +4,18 @@ import numpy as np
 from utils.fourier import integrate
 
 
+def get_discrete_convolution(x: np.ndarray, h: np.ndarray) -> np.ndarray:
+    """y[n] = sum(x[k] * h[n - k])"""
+
+    y = np.zeros(len(x) + len(h) - 1, dtype=np.result_type(x, h))
+    for n in range(len(y)):
+        start = max(0, n - len(h) + 1)
+        stop = min(n + 1, len(x))
+        for k in range(start, stop):
+            y[n] += x[k] * h[n - k]
+    return y
+
+
 def get_convolution_product(
     s1: Callable[[np.ndarray], np.ndarray],
     s2: Callable[[np.ndarray], np.ndarray],
